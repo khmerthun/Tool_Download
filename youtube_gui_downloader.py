@@ -163,12 +163,28 @@ def main():
         name, color = detect_platform(url)
         platform_label.config(text=f"Platform: {name}", fg=color)
 
+    def center_window(win, width=520, height=480):
+        win.update_idletasks()
+        screen_width = win.winfo_screenwidth()
+        screen_height = win.winfo_screenheight()
+
+        x = (screen_width // 2) - (width // 2)
+        y = (screen_height // 2) - (height // 2)
+
+        win.geometry(f"{width}x{height}+{x}+{y}")
 
     # ===== GUI =====
+    # root = tk.Tk()
+    # root.title("By-Sothun Downloader v2.0")
+    # root.geometry("520x480")
+    # root.resizable(False, False)
     root = tk.Tk()
     root.title("By-Sothun Downloader v2.0")
-    root.geometry("520x480")
     root.resizable(False, False)
+    root.withdraw()
+    root.after(10, lambda: root.deiconify())
+
+    center_window(root, 520, 480)
 
     tk.Label(root, text="URL YouTube, Facebook, TikTok, IG").pack(pady=5)
     # url_entry = tk.Entry(root, width=65)
