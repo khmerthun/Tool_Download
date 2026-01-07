@@ -1,0 +1,16 @@
+អ្នកអាច copy EXE file only → run ទៅ machine ណាមួយ → មិនចាំបាច់ project folder ឡើយ
+
+pyinstaller --onefile --noconsole --clean --name VideoDownloader --add-binary "ffmpeg.exe;." youtube_gui_downloader.py
+pyinstaller --onefile --clean --name VideoDownloader --add-binary "ffmpeg.exe;." main.py
+
+
+ក្នុង code អ្នក, ត្រូវប្រាកដថា ffmpeg path ត្រូវ read ពី bundled EXE:
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS  # PyInstaller temp folder
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+FFMPEG_PATH = resource_path("ffmpeg.exe")
